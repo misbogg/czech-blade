@@ -361,7 +361,7 @@ const char INDEX_HTML[] PROGMEM = R"rawhtml(
       }
     }
 
-    // Opravené neblokující skenování BLE
+    // Neblokující skenování BLE
     async function scanBle() {
       const list = document.getElementById('ble-list');
       list.innerHTML = '<li style="justify-content:center; color:#888;">Scanning BLE beacons nearby...</li>';
@@ -485,7 +485,7 @@ void setup() {
   WiFi.mode(WIFI_AP_STA);
   WiFi.softAP(apSSID.c_str(), apPass.c_str());
 
-  // Inicializace BLE s parametry neohrožujícími Wi-Fi AP
+  // Inicializace BLE
   BLEDevice::init("CzechBlade");
   pBLEScan = BLEDevice::getScan();
   pBLEScan->setActiveScan(true);
@@ -588,7 +588,7 @@ void setup() {
     request->send(200, "application/json", response);
   });
 
-  // 6A. BLE Scanner - Start (Neblokující start)
+  // 6A. BLE Scanner - Start
   server.on("/api/scan-ble-start", HTTP_GET, [](AsyncWebServerRequest *request){
     if (!isBleScanning) {
       isBleScanning = true;
@@ -600,7 +600,7 @@ void setup() {
     request->send(200, "text/plain", "SCANNING");
   });
 
-  // 6B. BLE Scanner - Results (Vyzvednutí výsledků)
+  // 6B. BLE Scanner - Results
   server.on("/api/scan-ble-results", HTTP_GET, [](AsyncWebServerRequest *request){
     DynamicJsonDocument doc(4096);
     JsonArray arr = doc.to<JsonArray>();
